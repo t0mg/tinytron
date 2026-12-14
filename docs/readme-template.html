@@ -175,6 +175,24 @@
       <div class="sticky">{toc}</div>
     </div>
   </div>
+  <script defer src="pages-counter.js" data-project="tinytron" data-page="home"></script>
+  <script>
+    document.addEventListener('click', function (ev) {
+      if (!window.t0mgPages || !ev.target || !ev.target.closest) return;
+      if (ev.target.closest('esp-web-install-button')) {
+        window.t0mgPages.send('install', 'esp32-s3', 'esp-web-tools');
+        return;
+      }
+      var a = ev.target.closest('a[href]');
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (/Tinytron\.zip$/i.test(href)) {
+        window.t0mgPages.send('download', 'Tinytron.zip', 'home');
+      } else if (/firmware-ota\.bin$/i.test(href)) {
+        window.t0mgPages.send('download', 'firmware-ota.bin', 'home');
+      }
+    });
+  </script>
 </body>
 
 </html>
